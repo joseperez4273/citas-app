@@ -1,0 +1,15 @@
+{% extends "agenda/base.html" %}
+
+{% block titulo %}{{ titulo }} · {{ negocio.nombre }}{% endblock %}
+
+{% block contenido %}
+  <h1>{{ titulo }}</h1>
+  <form method="post" class="formulario">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="acciones-form">
+      <button type="submit" class="boton">Guardar</button>
+      <a class="boton-texto" href="{% url 'agenda:empleados' %}">Cancelar</a>
+    </div>
+  </form>
+{% endblock %}

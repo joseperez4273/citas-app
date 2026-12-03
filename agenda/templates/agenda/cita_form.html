@@ -1,0 +1,24 @@
+{% extends "agenda/base.html" %}
+
+{% block titulo %}Nueva cita · {{ negocio.nombre }}{% endblock %}
+
+{% block contenido %}
+  <h1>Nueva cita</h1>
+  <p class="detalle">
+    {{ empleado.nombre }} · {{ servicio.nombre }} ({{ servicio.duracion_min }} min) ·
+    {{ fecha|date:"l d/m/Y" }} a las {{ inicio_txt }}
+  </p>
+
+  <form method="post" class="formulario">
+    {% csrf_token %}
+    <input type="hidden" name="empleado" value="{{ empleado.pk }}">
+    <input type="hidden" name="servicio" value="{{ servicio.pk }}">
+    <input type="hidden" name="fecha" value="{{ fecha|date:'Y-m-d' }}">
+    <input type="hidden" name="inicio" value="{{ inicio_txt }}">
+    {{ form.as_p }}
+    <div class="acciones-form">
+      <button type="submit" class="boton">Guardar cita</button>
+      <a class="boton-texto" href="{% url 'agenda:calendario' %}?fecha={{ fecha|date:'Y-m-d' }}&empleados={{ empleado.pk }}">Cancelar</a>
+    </div>
+  </form>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "agenda/base.html" %}
+
+{% block titulo %}Servicios · {{ negocio.nombre }}{% endblock %}
+
+{% block contenido %}
+  <h1>Servicios</h1>
+  <p><a class="boton" href="{% url 'agenda:servicio_nuevo' %}">Agregar servicio</a></p>
+
+  {% if servicios %}
+    <ul class="lista">
+      {% for s in servicios %}
+        <li{% if not s.activo %} class="inactivo"{% endif %}>
+          <div>
+            <div class="nombre">
+              <span class="punto-color" style="background: {{ s.color }};"></span>
+              {{ s.nombre }}{% if not s.activo %} (inactivo){% endif %}
+            </div>
+            <div class="detalle">{{ s.duracion_min }} min, ${{ s.precio|floatformat:"-2" }}</div>
+          </div>
+          <div class="acciones">
+            <a class="boton-texto" href="{% url 'agenda:servicio_editar' s.pk %}">Editar</a>
+            <form method="post" action="{% url 'agenda:servicio_alternar' s.pk %}">
+              {% csrf_token %}
+              <button type="submit" class="boton-texto">{% if s.activo %}Desactivar{% else %}Activar{% endif %}</button>
+            </form>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="vacio">Todavía no tienes servicios. Agrega el primero para poder agendar citas.</p>
+  {% endif %}
+{% endblock %}

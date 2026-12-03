@@ -1,0 +1,35 @@
+{% extends "agenda/base.html" %}
+
+{% block titulo %}Empleados · {{ negocio.nombre }}{% endblock %}
+
+{% block contenido %}
+  <h1>Empleados</h1>
+  <p><a class="boton" href="{% url 'agenda:empleado_nuevo' %}">Agregar empleado</a></p>
+
+  {% if empleados %}
+    <ul class="lista">
+      {% for e in empleados %}
+        <li{% if not e.activo %} class="inactivo"{% endif %}>
+          <div>
+            <div class="nombre">{{ e.nombre }}{% if not e.activo %} (inactivo){% endif %}</div>
+            <div class="detalle">
+              Servicios:
+              {% for s in e.servicios.all %}{{ s.nombre }}{% if not forloop.last %}, {% endif %}{% empty %}ninguno{% endfor %}
+            </div>
+          </div>
+          <div class="acciones">
+            <a class="boton-texto" href="{% url 'agenda:empleado_horario' e.pk %}">Horario</a>
+            <a class="boton-texto" href="{% url 'agenda:empleado_no_disponible' e.pk %}">No disponible</a>
+            <a class="boton-texto" href="{% url 'agenda:empleado_editar' e.pk %}">Editar</a>
+            <form method="post" action="{% url 'agenda:empleado_alternar' e.pk %}">
+              {% csrf_token %}
+              <button type="submit" class="boton-texto">{% if e.activo %}Desactivar{% else %}Activar{% endif %}</button>
+            </form>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="vacio">Todavía no tienes empleados. Agrega el primero para poder agendar citas.</p>
+  {% endif %}
+{% endblock %}

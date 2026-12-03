@@ -1,0 +1,68 @@
+{% extends "agenda/base.html" %}
+
+{% block titulo %}Calendario · {{ negocio.nombre }}{% endblock %}
+
+{% block contenido %}
+  <div class="calendario-header">
+    <h1>Calendario</h1>
+    <div class="controles">
+      <form method="get" class="filtros-agenda">
+        <label>Fecha
+          <input type="date" name="fecha" value="{{ fecha|date:'Y-m-d' }}" onchange="this.form.submit()">
+        </label>
+        <select name="empleados" multiple class="multi-select" title="Filtra empleados" onchange="this.form.submit()">
+          {% for e in todos_empleados %}
+            <option value="{{ e.pk }}" {% if e in empleados %}selected{% endif %}>{{ e.nombre }}</option>
+          {% endfor %}
+        </select>
+      </form>
+    </div>
+  </div>
+
+  <div class="navegacion-fecha">
+    <a class="boton-texto" href="?fecha={{ fecha_anterior|date:'Y-m-d' }}&empleados={% for e in empleados %}{{ e.pk }}{% if not forloop.last %}&empleados={% endif %}{% endfor %}">◀ Día anterior</a>
+    <strong>{{ fecha|date:"l d/m/Y" }}</strong>
+    <a class="boton-texto" href="?fecha={{ fecha_siguiente|date:'Y-m-d' }}&empleados={% for e in empleados %}{{ e.pk }}{% if not forloop.last %}&empleados={% endif %}{% endfor %}">Día siguiente ▶</a>
+  </div>
+
+  {% if mensaje %}
+    <p class="vacio">{{ mensaje }}</p>
+  {% elif empleados %}
+    <div class="calendario-grid">
+      <!-- Cabecera de horas -->
+      <div class="columna-horas">
+        <div class="celda-vacia" style="height: 50px;"></div>
+        {% for hora in rango_horas %}
+          <div class="celda-hora">{{ hora|date:"H:i" }}</div>
+        {% endfor %}
+      </div>
+
+      <!-- Columnas de empleados -->
+      {% for columna in columnas_calendario %}
+        <div class="columna-empleado" data-empleado-id="{{ columna.empleado.pk }}">
+          <div class="cabecera-empleado" style="height: 50px;">{{ columna.empleado.nombre }}</div>
+          
+          <div class="grid-contenedor">
+            {% for hora in rango_horas %}
+              <div class="celda-tiempo" data-hora="{{ hora|date:'H:i' }}" data-empleado="{{ columna.empleado.pk }}"></div>
+            {% endfor %}
+
+            <!-- Pintar citas del empleado -->
+            {% for c in columna.citas %}
+              <div class="bloque-cita" 
+                   style="background-color: {{ c.servicio.color }}; 
+                          top: calc({{ c.inicio|date:'H' }} * 60px + {{ c.inicio|date:'i' }} * 1px + 50px); 
+                          height: calc({{ c.servicio.duracion_min }}px - 4px);"
+                   onclick="abrirMenuCita(event, {{ c.pk }}, '{{ c.cliente.nombre|escapejs }}', '{{ c.cliente.telefono|escapejs }}', '{{ c.servicio.nombre|escapejs }}', '{{ c.get_estado_display|escapejs }}', '{{ c.inicio|date:'H:i' }}', '{{ c.fin|date:'H:i' }}')">
+                <div class="cita-titulo">{{ c.cliente.nombre }}</div>
+                <div class="cita-detalle">{{ c.servicio.nombre }}</div>
+                <div class="cita-detalle">{{ c.inicio|date:"H:i" }} - {{ c.fin|date:"H:i" }}</div>
+                <div class="cita-detalle">{{ c.cliente.telefono }}</div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endblock %}

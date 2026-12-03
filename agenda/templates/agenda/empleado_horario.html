@@ -1,0 +1,41 @@
+{% extends "agenda/base.html" %}
+
+{% block titulo %}Horario de {{ empleado.nombre }} · {{ negocio.nombre }}{% endblock %}
+
+{% block contenido %}
+  <h1>Horario de {{ empleado.nombre }}</h1>
+  <p class="detalle">Marca los días que trabaja e indica la hora de entrada y salida.</p>
+
+  <form method="post">
+    {% csrf_token %}
+    <table class="tabla-horario">
+      <thead>
+        <tr>
+          <th>Día</th>
+          <th>Trabaja</th>
+          <th>Entrada</th>
+          <th>Salida</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for dia, nombre, form in formularios %}
+          <tr>
+            <td>{{ nombre }}</td>
+            <td>{{ form.trabaja }}</td>
+            <td>{{ form.hora_entrada }}</td>
+            <td>{{ form.hora_salida }}</td>
+          </tr>
+          {% if form.errors %}
+            <tr class="errores">
+              <td colspan="4">{{ form.errors }}</td>
+            </tr>
+          {% endif %}
+        {% endfor %}
+      </tbody>
+    </table>
+    <div class="acciones-form">
+      <button type="submit" class="boton">Guardar horario</button>
+      <a class="boton-texto" href="{% url 'agenda:empleados' %}">Volver</a>
+    </div>
+  </form>
+{% endblock %}

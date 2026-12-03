@@ -1,0 +1,20 @@
+{% extends "agenda/base.html" %}
+
+{% block titulo %}{{ titulo }} · {{ negocio.nombre }}{% endblock %}
+
+{% block contenido %}
+  <h1>{{ titulo }}</h1>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% for e in form.non_field_errors %}<p class="error">{{ e }}</p>{% endfor %}
+    {% for campo in form %}
+      <label for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+      {{ campo }}
+      {% for e in campo.errors %}<p class="error">{{ e }}</p>{% endfor %}
+    {% endfor %}
+    <p>
+      <button type="submit" class="boton">Guardar servicio</button>
+      <a class="boton-texto" href="{% url 'agenda:servicios' %}">Cancelar</a>
+    </p>
+  </form>
+{% endblock %}

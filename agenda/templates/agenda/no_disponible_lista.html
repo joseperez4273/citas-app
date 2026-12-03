@@ -1,0 +1,43 @@
+{% extends "agenda/base.html" %}
+
+{% block titulo %}No disponible · {{ empleado.nombre }}{% endblock %}
+
+{% block contenido %}
+  <h1>No disponible · {{ empleado.nombre }}</h1>
+
+  <h2>Puntuales</h2>
+  <p><a class="boton" href="{% url 'agenda:no_disponible_puntual_nuevo' empleado.pk %}">Agregar puntual</a></p>
+  {% if puntuales %}
+    <ul class="lista">
+      {% for p in puntuales %}
+        <li>
+          <div>
+            <div class="nombre">{{ p.inicio|date:"d/m/Y H:i" }} – {{ p.fin|date:"d/m/Y H:i" }}</div>
+            <div class="detalle">{{ p.motivo|default:"Sin motivo" }}</div>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="vacio">No hay periodos puntuales.</p>
+  {% endif %}
+
+  <h2>Recurrentes</h2>
+  <p><a class="boton" href="{% url 'agenda:no_disponible_recurrente_nuevo' empleado.pk %}">Agregar recurrente</a></p>
+  {% if recurrentes %}
+    <ul class="lista">
+      {% for r in recurrentes %}
+        <li>
+          <div>
+            <div class="nombre">{{ r.get_dia_semana_display }} {{ r.hora_inicio|time:"H:i" }} – {{ r.hora_fin|time:"H:i" }}</div>
+            <div class="detalle">{{ r.motivo|default:"Sin motivo" }}</div>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="vacio">No hay periodos recurrentes.</p>
+  {% endif %}
+
+  <p><a class="boton-texto" href="{% url 'agenda:empleados' %}">Volver a empleados</a></p>
+{% endblock %}

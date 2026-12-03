@@ -1,0 +1,38 @@
+{% extends "agenda/base.html" %}
+
+{% block titulo %}Mover cita · {{ negocio.nombre }}{% endblock %}
+
+{% block contenido %}
+  <h1>Mover cita</h1>
+  <p class="detalle">
+    {{ cita.cliente.nombre }} · {{ servicio.nombre }} · {{ empleado.nombre }}
+  </p>
+
+  <form method="get" class="filtros-agenda">
+    <label>Fecha
+      <input type="date" name="fecha" value="{{ fecha|date:'Y-m-d' }}">
+    </label>
+    <button type="submit" class="boton">Ver huecos</button>
+  </form>
+
+  {% if huecos %}
+    <h2>Huecos disponibles</h2>
+    <ul class="lista">
+      {% for h in huecos %}
+        <li>
+          <div class="nombre">{{ h|date:"H:i" }}</div>
+          <form method="post" class="acciones">
+            {% csrf_token %}
+            <input type="hidden" name="fecha" value="{{ fecha|date:'Y-m-d' }}">
+            <input type="hidden" name="inicio" value="{{ h|date:'H:i' }}">
+            <button type="submit" class="boton">Mover aquí</button>
+          </form>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="vacio">No hay huecos disponibles para mover esta cita. Si necesitas moverla a una hora ocupada, primero cancela la cita que está en ese horario.</p>
+  {% endif %}
+
+  <p><a class="boton-texto" href="{% url 'agenda:calendario' %}?fecha={{ fecha|date:'Y-m-d' }}&empleados={{ empleado.pk }}">Volver al calendario</a></p>
+{% endblock %}
