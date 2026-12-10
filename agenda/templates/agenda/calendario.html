@@ -20,9 +20,12 @@
   </div>
 
   <div class="navegacion-fecha">
-    <a class="boton-texto" href="?fecha={{ fecha_anterior|date:'Y-m-d' }}&empleados={% for e in empleados %}{{ e.pk }}{% if not forloop.last %}&empleados={% endif %}{% endfor %}">◀ Día anterior</a>
+    <!-- URLs blindadas contra errores de formato -->
+    <a class="boton-texto" href="?fecha={{ fecha_anterior|date:'Y-m-d' }}{% if empleados %}&empleados={% for e in empleados %}{{ e.pk }}{% if not forloop.last %}&empleados={% endif %}{% endfor %}{% endif %}">◀ Día anterior</a>
+    
     <strong>{{ fecha|date:"l d/m/Y" }}</strong>
-    <a class="boton-texto" href="?fecha={{ fecha_siguiente|date:'Y-m-d' }}&empleados={% for e in empleados %}{{ e.pk }}{% if not forloop.last %}&empleados={% endif %}{% endfor %}">Día siguiente ▶</a>
+    
+    <a class="boton-texto" href="?fecha={{ fecha_siguiente|date:'Y-m-d' }}{% if empleados %}&empleados={% for e in empleados %}{{ e.pk }}{% if not forloop.last %}&empleados={% endif %}{% endfor %}{% endif %}">Día siguiente ▶</a>
   </div>
 
   {% if mensaje %}

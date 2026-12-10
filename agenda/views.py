@@ -228,7 +228,7 @@ def _parse_fecha(valor):
     if valor:
         try:
             return datetime.strptime(valor, "%Y-%m-%d").date()
-        except ValueError:
+        except (ValueError, TypeError):
             pass
     return timezone.localdate()
 
@@ -239,7 +239,11 @@ def calendario(request):
     tz = ZoneInfo(negocio.zona_horaria)
 
     todos_empleados = Empleado.objects.filter(negocio=negocio, activo=True).order_by("nombre")
+    
+    # Protección contra parámetros de empleados vacíos o inválidos
     seleccionados_ids = request.GET.getlist("empleados")
+    seleccionados_ids = [i for i in seleccionados_ids if i] # Limpiamos strings vacíos
+    
     if seleccionados_ids:
         empleados = todos_empleados.filter(pk__in=seleccionados_ids)
     else:
