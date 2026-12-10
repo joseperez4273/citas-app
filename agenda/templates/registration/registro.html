@@ -8,7 +8,20 @@
 
   <form method="post" class="formulario">
     {% csrf_token %}
-    {{ form.as_p }}
+    
+    {% for field in form %}
+      <p>
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.help_text %}
+          <span class="helptext">{{ field.help_text|safe }}</span>
+        {% endif %}
+        {% for error in field.errors %}
+          <span class="error">{{ error }}</span>
+        {% endfor %}
+      </p>
+    {% endfor %}
+
     <div class="acciones-form">
       <button type="submit" class="boton">Crear cuenta</button>
     </div>

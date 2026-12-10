@@ -275,9 +275,28 @@ class NegocioForm(forms.ModelForm):
 
 
 class RegistroForm(UserCreationForm):
-    nombre_negocio = forms.CharField(max_length=120, label="Nombre de tu barbería o estética")
-    email = forms.EmailField(required=True, label="Correo electrónico")
+    nombre_negocio = forms.CharField(
+        max_length=120, 
+        label="Nombre de tu negocio",
+        widget=forms.TextInput(attrs={"placeholder": "Ej. Barbería, Clínica, Taller..."})
+    )
+    email = forms.EmailField(
+        required=True, 
+        label="Correo electrónico"
+    )
 
     class Meta(UserCreationForm.Meta):
         model = User
         fields = ("username", "email", "nombre_negocio")
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # Traducir y personalizar los mensajes de ayuda para el usuario
+        self.fields['username'].help_text = "Obligatorio. 150 caracteres o menos. Solo letras, números y @/./+/-/_."
+        self.fields['password1'].help_text = (
+            "Tu contraseña no puede ser muy similar a tus datos personales.<br>"
+            "Debe contener al menos 8 caracteres.<br>"
+            "No puede ser una contraseña común.<br>"
+            "No puede ser completamente numérica."
+        )
+        self.fields['password2'].help_text = "Ingresa la misma contraseña para verificar."
