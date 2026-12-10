@@ -5,10 +5,9 @@ from . import views_api
 app_name = "agenda"
 
 urlpatterns = [
-    # Carga el calendario directamente en la raíz, sin redirecciones
+    # La raíz carga el calendario directamente
     path("", views.calendario, name="inicio"),
     
-    # ... el resto de tus rutas se queda igual
     path("calendario/", views.calendario, name="calendario"),
     path("configuracion/", views.configuracion, name="configuracion"),
     
@@ -33,11 +32,11 @@ urlpatterns = [
     path("cita/<int:pk>/mover/", views.cita_mover, name="cita_mover"),
     path("cita/<int:pk>/estado/", views.cita_cambiar_estado, name="cita_cambiar_estado"),
     
-    # PWA (Manifest y Service Worker)
+    # PWA
     path("manifest.json", views.serve_manifest, name="manifest"),
     path("sw.js", views.serve_sw, name="sw"),
 
-    # API para el Bot de WhatsApp
+    # API
     path("api/<int:negocio_id>/horarios/", views_api.api_horarios, name="api_horarios"),
     path("api/<int:negocio_id>/citas/", views_api.api_cita_nueva, name="api_cita_nueva"),
 ]
