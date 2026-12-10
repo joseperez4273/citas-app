@@ -1,14 +1,14 @@
 from django.urls import path
-from django.views.generic import RedirectView
 from . import views
 from . import views_api
 
 app_name = "agenda"
 
 urlpatterns = [
-    # Redirección automática del Inicio al Calendario
-    path("", RedirectView.as_view(pattern_name="agenda:calendario", permanent=False), name="inicio"),
+    # Carga el calendario directamente en la raíz, sin redirecciones
+    path("", views.calendario, name="inicio"),
     
+    # ... el resto de tus rutas se queda igual
     path("calendario/", views.calendario, name="calendario"),
     path("configuracion/", views.configuracion, name="configuracion"),
     
