@@ -12,7 +12,20 @@
     {% for field in form %}
       <p>
         <label for="{{ field.id_for_label }}">{{ field.label }}</label>
-        {{ field }}
+        
+        <!-- Si es un campo de contraseña, agregamos el botón del ojo -->
+        {% if field.name == "password1" or field.name == "password2" %}
+          <div style="position: relative;">
+            {{ field }}
+            <button type="button" onclick="togglePassword('{{ field.id_for_label }}')" 
+                    style="position: absolute; right: 10px; top: 10px; background: none; border: none; cursor: pointer; font-size: 1.2rem;">
+              👁️
+            </button>
+          </div>
+        {% else %}
+          {{ field }}
+        {% endif %}
+
         {% if field.help_text %}
           <span class="helptext">{{ field.help_text|safe }}</span>
         {% endif %}
@@ -30,4 +43,16 @@
   <p style="margin-top: 1.5rem;">
     ¿Ya tienes cuenta? <a class="boton-texto" href="{% url 'login' %}">Inicia sesión aquí</a>
   </p>
+
+  <!-- Script para mostrar/ocultar contraseña -->
+  <script>
+    function togglePassword(inputId) {
+      const input = document.getElementById(inputId);
+      if (input.type === "password") {
+        input.type = "text";
+      } else {
+        input.type = "password";
+      }
+    }
+  </script>
 {% endblock %}

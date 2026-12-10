@@ -1,6 +1,8 @@
+import re
 from django import forms
 from django.contrib.auth.models import User
 from django.contrib.auth.forms import UserCreationForm
+from django.core.exceptions import ValidationError
 
 from .models import (
     DIAS_SEMANA,
@@ -274,16 +276,25 @@ class NegocioForm(forms.ModelForm):
         }
 
 
+# --- VALIDADOR DE CONTRASEÑA SEGURA ---
+def validar_password_segura(value):
+    if not re.search(r'[A-Z]', value):
+        raise ValidationError("La contraseña debe contener al menos una letra mayúscula.")
+    if not re.search(r'[a-z]', value):
+        raise ValidationError("La contraseña debe contener al menos una letra minúscula.")
+    if not re.search(r'[0-9]', value):
+        raise ValidationError("La contraseña debe contener al menos un número.")
+    if not re.search(r'[!@#$%^&*(),.?":{}|<>]', value):
+        raise ValidationError("La contraseña debe contener al menos un símbolo (ej. !, @, #, $, %).")
+
+
 class RegistroForm(UserCreationForm):
     nombre_negocio = forms.CharField(
         max_length=120, 
         label="Nombre de tu negocio",
         widget=forms.TextInput(attrs={"placeholder": "Ej. Barbería, Clínica, Taller..."})
     )
-    email = forms.EmailField(
-        required=True, 
-        label="Correo electrónico"
-    )
+    email = forms.EmailField(required=True, label="Correo electrónico")
 
     class Meta(UserCreationForm.Meta):
         model = User
@@ -291,12 +302,14 @@ class RegistroForm(UserCreationForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        # Traducir y personalizar los mensajes de ayuda para el usuario
+        # Añadimos nuestro validador personalizado a la contraseña
+        self.fields['password1'].validators.append(validar_password_segura)
+        
+        # Actualizamos los textos de ayuda
         self.fields['username'].help_text = "Obligatorio. 150 caracteres o menos. Solo letras, números y @/./+/-/_."
         self.fields['password1'].help_text = (
-            "Tu contraseña no puede ser muy similar a tus datos personales.<br>"
-            "Debe contener al menos 8 caracteres.<br>"
-            "No puede ser una contraseña común.<br>"
-            "No puede ser completamente numérica."
+            "Debe tener al menos 8 caracteres.<br>"
+            "Debe incluir al menos una <strong>mayúscula</strong>, una <strong>minúscula</strong>, un <strong>número</strong> y un <strong>símbolo</strong> (!, @, #, $, %).<br>"
+            "No puede ser una contraseña común ni completamente numérica."
         )
         self.fields['password2'].help_text = "Ingresa la misma contraseña para verificar."
