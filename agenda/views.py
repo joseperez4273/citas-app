@@ -37,16 +37,9 @@ def registro(request):
     if request.method == "POST":
         form = RegistroForm(request.POST)
         if form.is_valid():
-            # 1. Crear el usuario
             user = form.save()
-            
-            # 2. Crear el negocio
             negocio = Negocio.objects.create(nombre=form.cleaned_data["nombre_negocio"])
-            
-            # 3. Crear el perfil del dueño
             PerfilDueno.objects.create(usuario=user, negocio=negocio)
-            
-            # 4. Iniciar sesión automáticamente
             login(request, user)
             messages.success(request, "¡Cuenta creada! Bienvenido a tu nuevo negocio.")
             return redirect("agenda:calendario")

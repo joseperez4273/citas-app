@@ -6,13 +6,16 @@ from agenda.views import registro
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    # Quitamos la ruta /acceso/ porque la raíz ya es el login
     
+    # Rutas de autenticación
+    path("acceso/", auth_views.LoginView.as_view(), name="login"),
     path("salir/", auth_views.LogoutView.as_view(), name="logout"),
     path("registro/", registro, name="registro"),
     
+    # PWA
     path("manifest.json", agenda_views.serve_manifest, name="manifest"),
     path("sw.js", agenda_views.serve_sw, name="sw"),
     
+    # App principal
     path("", include("agenda.urls")),
 ]
