@@ -208,8 +208,10 @@
   </header>
   {% if user.is_authenticated and negocio %}
     <nav class="menu" aria-label="Secciones">
-      <a href="{% url 'agenda:inicio' %}"{% if request.resolver_match.url_name == "inicio" %} aria-current="page"{% endif %}>Inicio</a>
-      <a href="{% url 'agenda:calendario' %}"{% if request.resolver_match.url_name in 'calendario cita_nueva cita_mover' %} aria-current="page"{% endif %}>Calendario</a>
+      <!-- CORREGIDO: El botón Inicio ahora apunta al calendario -->
+      <a href="{% url 'agenda:calendario' %}"{% if request.resolver_match.url_name in 'calendario cita_nueva cita_mover' %} aria-current="page"{% endif %}>Inicio</a>
+      
+      <a href="{% url 'agenda:calendario' %}"{% if request.resolver_match.url_name == "calendario" %} aria-current="page"{% endif %}>Calendario</a>
       <a href="{% url 'agenda:servicios' %}"{% if request.resolver_match.url_name in "servicios servicio_nuevo servicio_editar" %} aria-current="page"{% endif %}>Servicios</a>
       <a href="{% url 'agenda:empleados' %}"{% if request.resolver_match.url_name in "empleados empleado_nuevo empleado_editar empleado_horario empleado_no_disponible no_disponible_puntual_nuevo no_disponible_recurrente_nuevo" %} aria-current="page"{% endif %}>Empleados</a>
       <a href="{% url 'agenda:configuracion' %}"{% if request.resolver_match.url_name == "configuracion" %} aria-current="page"{% endif %}>Configuración</a>
