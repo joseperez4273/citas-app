@@ -3,7 +3,7 @@ from django.contrib.auth import views as auth_views
 from django.urls import include, path
 from django.http import HttpResponse
 from agenda import views as agenda_views
-from crear_usuario import crear_admin
+from crear_usuario import crear_admin  # <-- Aquí estaba el error
 
 def iniciar_app(request):
     resultado = crear_admin()
@@ -14,10 +14,8 @@ urlpatterns = [
     path("acceso/", auth_views.LoginView.as_view(), name="login"),
     path("salir/", auth_views.LogoutView.as_view(), name="logout"),
     
-    # Ruta para crear el usuario administrador
-    path("iniciar/", iniciar_app),
+    path("iniciar/", iniciar_app), # <-- Ruta para crear usuario
     
-    # Rutas PWA
     path("manifest.json", agenda_views.serve_manifest, name="manifest"),
     path("sw.js", agenda_views.serve_sw, name="sw"),
     
