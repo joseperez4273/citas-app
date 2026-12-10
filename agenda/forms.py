@@ -1,4 +1,6 @@
 from django import forms
+from django.contrib.auth.models import User
+from django.contrib.auth.forms import UserCreationForm
 
 from .models import (
     DIAS_SEMANA,
@@ -270,3 +272,12 @@ class NegocioForm(forms.ModelForm):
         help_texts = {
             "whatsapp_activo": "Si está activo, el bot podrá consultar horarios y agendar citas. Si lo desactivas, la app seguirá funcionando de forma manual.",
         }
+
+
+class RegistroForm(UserCreationForm):
+    nombre_negocio = forms.CharField(max_length=120, label="Nombre de tu barbería o estética")
+    email = forms.EmailField(required=True, label="Correo electrónico")
+
+    class Meta(UserCreationForm.Meta):
+        model = User
+        fields = ("username", "email", "nombre_negocio")

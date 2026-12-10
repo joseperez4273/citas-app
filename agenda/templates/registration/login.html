@@ -16,4 +16,8 @@
     <input type="hidden" name="next" value="{{ next }}">
     <p><button type="submit" class="boton">Entrar</button></p>
   </form>
+
+  <p style="margin-top: 2rem; border-top: 1px solid var(--borde); padding-top: 1rem;">
+    ¿No tienes cuenta? <a class="boton-texto" href="{% url 'registro' %}">Regístrate aquí</a>
+  </p>
 {% endblock %}

@@ -4,6 +4,7 @@ import os
 from django.conf import settings
 from django.http import HttpResponse
 from django.contrib import messages
+from django.contrib.auth import login
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
@@ -18,6 +19,7 @@ from .forms import (
     NoDisponibleRecurrenteForm,
     ServicioForm,
     NegocioForm,
+    RegistroForm,
 )
 from .models import (
     DIAS_SEMANA,
@@ -25,7 +27,33 @@ from .models import (
     Empleado,
     HorarioEmpleado,
     Servicio,
+    Negocio,
+    PerfilDueno,
 )
+
+# ---------- Registro de nuevos negocios ----------
+
+def registro(request):
+    if request.method == "POST":
+        form = RegistroForm(request.POST)
+        if form.is_valid():
+            # 1. Crear el usuario
+            user = form.save()
+            
+            # 2. Crear el negocio
+            negocio = Negocio.objects.create(nombre=form.cleaned_data["nombre_negocio"])
+            
+            # 3. Crear el perfil del dueño
+            PerfilDueno.objects.create(usuario=user, negocio=negocio)
+            
+            # 4. Iniciar sesión automáticamente
+            login(request, user)
+            messages.success(request, "¡Cuenta creada! Bienvenido a tu nuevo negocio.")
+            return redirect("agenda:calendario")
+    else:
+        form = RegistroForm()
+    
+    return render(request, "registration/registro.html", {"form": form})
 
 @dueno_requerido
 def inicio(request):
