@@ -1,11 +1,14 @@
 from django.urls import path
+from django.views.generic import RedirectView
 from . import views
 from . import views_api
 
 app_name = "agenda"
 
 urlpatterns = [
-    path("", views.inicio, name="inicio"),
+    # Redirección automática del Inicio al Calendario
+    path("", RedirectView.as_view(pattern_name="agenda:calendario", permanent=False), name="inicio"),
+    
     path("calendario/", views.calendario, name="calendario"),
     path("configuracion/", views.configuracion, name="configuracion"),
     
