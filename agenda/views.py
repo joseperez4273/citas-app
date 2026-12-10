@@ -240,49 +240,52 @@ def calendario(request):
 
     todos_empleados = Empleado.objects.filter(negocio=negocio, activo=True).order_by("nombre")
     
-    # Protección contra parámetros de empleados vacíos o inválidos
-    seleccionados_ids = request.GET.getlist("empleados")
-    seleccionados_ids = [i for i in seleccionados_ids if i] # Limpiamos strings vacíos
+    # Limpiamos strings vacíos
+    seleccionados_ids = [i for i in request.GET.getlist("empleados") if i]
     
     if seleccionados_ids:
         empleados = todos_empleados.filter(pk__in=seleccionados_ids)
     else:
         empleados = todos_empleados
 
-    if not empleados.exists():
-        return render(request, "agenda/calendario.html", {"negocio": negocio, "fecha": fecha, "todos_empleados": todos_empleados, "mensaje": "No hay empleados seleccionados."})
-
-    dia_semana = fecha.weekday()
-    horarios_del_dia = HorarioEmpleado.objects.filter(empleado__in=empleados, dia_semana=dia_semana)
-    
-    if not horarios_del_dia.exists():
-        return render(request, "agenda/calendario.html", {"negocio": negocio, "fecha": fecha, "todos_empleados": todos_empleados, "mensaje": "Ninguno de los empleados seleccionados trabaja este día."})
-
-    entrada_min = min(h.hora_entrada for h in horarios_del_dia)
-    salida_max = max(h.hora_salida for h in horarios_del_dia)
-
+    # Inicializamos las variables
     rango_horas = []
-    hora_actual = datetime.combine(fecha, entrada_min, tzinfo=tz)
-    hora_fin = datetime.combine(fecha, salida_max, tzinfo=tz)
-    while hora_actual < hora_fin:
-        rango_horas.append(hora_actual)
-        hora_actual += timedelta(hours=1)
-
-    inicio_dia = datetime.combine(fecha, time.min, tzinfo=tz)
-    fin_dia = inicio_dia + timedelta(days=1)
-    
-    citas = Cita.objects.filter(negocio=negocio, empleado__in=empleados, inicio__lt=fin_dia, fin__gt=inicio_dia).exclude(estado=Cita.Estado.CANCELADA).select_related("cliente", "servicio")
-
-    citas_por_empleado = {e.pk: [] for e in empleados}
-    for c in citas:
-        citas_por_empleado[c.empleado_id].append(c)
-
     columnas_calendario = []
-    for e in empleados:
-        columnas_calendario.append({
-            "empleado": e,
-            "citas": citas_por_empleado.get(e.pk, [])
-        })
+    mensaje = None
+
+    # Si hay empleados, calculamos los horarios
+    if empleados.exists():
+        dia_semana = fecha.weekday()
+        horarios_del_dia = HorarioEmpleado.objects.filter(empleado__in=empleados, dia_semana=dia_semana)
+        
+        if not horarios_del_dia.exists():
+            mensaje = "Ninguno de los empleados seleccionados trabaja este día."
+        else:
+            entrada_min = min(h.hora_entrada for h in horarios_del_dia)
+            salida_max = max(h.hora_salida for h in horarios_del_dia)
+
+            hora_actual = datetime.combine(fecha, entrada_min, tzinfo=tz)
+            hora_fin = datetime.combine(fecha, salida_max, tzinfo=tz)
+            while hora_actual < hora_fin:
+                rango_horas.append(hora_actual)
+                hora_actual += timedelta(hours=1)
+
+            inicio_dia = datetime.combine(fecha, time.min, tzinfo=tz)
+            fin_dia = inicio_dia + timedelta(days=1)
+            
+            citas = Cita.objects.filter(negocio=negocio, empleado__in=empleados, inicio__lt=fin_dia, fin__gt=inicio_dia).exclude(estado=Cita.Estado.CANCELADA).select_related("cliente", "servicio")
+
+            citas_por_empleado = {e.pk: [] for e in empleados}
+            for c in citas:
+                citas_por_empleado[c.empleado_id].append(c)
+
+            for e in empleados:
+                columnas_calendario.append({
+                    "empleado": e,
+                    "citas": citas_por_empleado.get(e.pk, [])
+                })
+    else:
+        mensaje = "No hay empleados seleccionados."
 
     return render(request, "agenda/calendario.html", {
         "negocio": negocio,
@@ -293,6 +296,7 @@ def calendario(request):
         "todos_empleados": todos_empleados,
         "rango_horas": rango_horas,
         "columnas_calendario": columnas_calendario,
+        "mensaje": mensaje,
     })
 
 @dueno_requerido

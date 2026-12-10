@@ -11,7 +11,6 @@
   <title>{% block titulo %}Citas{% endblock %}</title>
   
   <script>
-    // Aplica el tema guardado lo antes posible para evitar el "flash" blanco.
     (function () {
       try {
         var tema = localStorage.getItem("tema") || "claro";
@@ -164,10 +163,10 @@
     .calendario-grid { display: flex; background: var(--superficie); border: 1px solid var(--borde); border-radius: 8px; overflow-x: auto; margin-top: 1rem; box-shadow: 0 4px 6px var(--sombra); }
     .columna-horas { min-width: 60px; border-right: 1px solid var(--borde); background: var(--th-fondo); text-align: right; padding-right: 8px; }
     .celda-hora { height: 60px; border-bottom: 1px solid var(--borde); font-size: 0.75rem; color: var(--suave); padding-top: 4px; }
-    .columna-empleado { flex: 1; min-width: 180px; border-right: 1px solid var(--borde); }
+    .columna-empleado { flex: 1; min-width: 180px; border-right: 1px solid var(--borde); position: relative; } /* Añadido position:relative */
     .columna-empleado:last-child { border-right: none; }
     .cabecera-empleado { font-weight: 600; text-align: center; border-bottom: 1px solid var(--borde); padding: 1rem 0.5rem; background: var(--th-fondo); color: var(--tinta); }
-    .grid-contenedor { position: relative; height: calc(100% - 50px); }
+    .grid-contenedor { position: relative; height: calc(100% - 50px); } /* ESTO ES LO QUE FALTABA */
     .celda-tiempo { height: 60px; border-bottom: 1px solid var(--borde); cursor: pointer; transition: background 0.2s; }
     .celda-tiempo:hover { background: rgba(31, 78, 121, 0.05); }
     .bloque-cita { position: absolute; left: 4px; right: 4px; border-radius: 4px; padding: 4px; color: #fff; font-size: 0.75rem; line-height: 1.2; overflow: hidden; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.2); z-index: 10; }
@@ -228,7 +227,6 @@
   </div>
 
   <script>
-    // Lógica del tema oscuro
     (function () {
       var boton = document.getElementById("boton-tema");
       if (!boton) return;
@@ -245,7 +243,6 @@
       });
     })();
 
-    // Lógica para el menú flotante del calendario
     document.addEventListener("DOMContentLoaded", function() {
       const celdas = document.querySelectorAll(".celda-tiempo");
       const menu = document.getElementById("menu-flotante");
