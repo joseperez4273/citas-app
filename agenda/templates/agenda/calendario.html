@@ -20,11 +20,8 @@
   </div>
 
   <div class="navegacion-fecha">
-    <!-- URLs blindadas contra errores de formato -->
     <a class="boton-texto" href="?fecha={{ fecha_anterior|date:'Y-m-d' }}{% if empleados %}&empleados={% for e in empleados %}{{ e.pk }}{% if not forloop.last %}&empleados={% endif %}{% endfor %}{% endif %}">◀ Día anterior</a>
-    
     <strong>{{ fecha|date:"l d/m/Y" }}</strong>
-    
     <a class="boton-texto" href="?fecha={{ fecha_siguiente|date:'Y-m-d' }}{% if empleados %}&empleados={% for e in empleados %}{{ e.pk }}{% if not forloop.last %}&empleados={% endif %}{% endfor %}{% endif %}">Día siguiente ▶</a>
   </div>
 
@@ -51,10 +48,10 @@
             {% endfor %}
 
             <!-- Pintar citas del empleado -->
-            {% for c in columna.citas %}
+            {% for c in citas %}
               <div class="bloque-cita" 
                    style="background-color: {{ c.servicio.color }}; 
-                          top: calc({{ c.inicio|date:'H' }} * 60px + {{ c.inicio|date:'i' }} * 1px + 50px); 
+                          top: calc({{ c.inicio|date:'H' }} * 60px + ({{ c.inicio|date:'i' }} / 60) * 60px + 50px); 
                           height: calc({{ c.servicio.duracion_min }}px - 4px);"
                    onclick="abrirMenuCita(event, {{ c.pk }}, '{{ c.cliente.nombre|escapejs }}', '{{ c.cliente.telefono|escapejs }}', '{{ c.servicio.nombre|escapejs }}', '{{ c.get_estado_display|escapejs }}', '{{ c.inicio|date:'H:i' }}', '{{ c.fin|date:'H:i' }}')">
                 <div class="cita-titulo">{{ c.cliente.nombre }}</div>
