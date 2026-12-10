@@ -29,7 +29,7 @@ from .models import (
 
 @dueno_requerido
 def inicio(request):
-    return render(request, "agenda/inicio.html", {"negocio": request.negocio})
+    return redirect("agenda:calendario")
 
 # ---------- Configuración ----------
 

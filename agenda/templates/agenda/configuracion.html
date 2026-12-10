@@ -1,0 +1,17 @@
+{% extends "agenda/base.html" %}
+
+{% block titulo %}Configuración · {{ negocio.nombre }}{% endblock %}
+
+{% block contenido %}
+  <h1>Configuración del negocio</h1>
+  <p class="detalle">Ajusta los datos de {{ negocio.nombre }} y la integración con WhatsApp.</p>
+
+  <form method="post" class="formulario">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="acciones-form">
+      <button type="submit" class="boton">Guardar cambios</button>
+      <a class="boton-texto" href="{% url 'agenda:calendario' %}">Cancelar</a>
+    </div>
+  </form>
+{% endblock %}
