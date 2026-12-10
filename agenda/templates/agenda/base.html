@@ -208,7 +208,6 @@
   </header>
   {% if user.is_authenticated and negocio %}
     <nav class="menu" aria-label="Secciones">
-      <!-- Eliminado el botón de Inicio, ahora el calendario es la primera opción -->
       <a href="{% url 'agenda:calendario' %}"{% if request.resolver_match.url_name in 'calendario cita_nueva cita_mover' %} aria-current="page"{% endif %}>Calendario</a>
       <a href="{% url 'agenda:servicios' %}"{% if request.resolver_match.url_name in "servicios servicio_nuevo servicio_editar" %} aria-current="page"{% endif %}>Servicios</a>
       <a href="{% url 'agenda:empleados' %}"{% if request.resolver_match.url_name in "empleados empleado_nuevo empleado_editar empleado_horario empleado_no_disponible no_disponible_puntual_nuevo no_disponible_recurrente_nuevo" %} aria-current="page"{% endif %}>Empleados</a>
@@ -229,15 +228,6 @@
   </div>
 
   <script>
-    // Registrar Service Worker para PWA
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js')
-          .then(reg => console.log('SW registrado correctamente'))
-          .catch(err => console.log('Error al registrar SW: ', err));
-      });
-    }
-
     // Lógica del tema oscuro
     (function () {
       var boton = document.getElementById("boton-tema");
