@@ -12,7 +12,7 @@ try:
     # 1. Intentar crear el usuario si no existe
     user, created = User.objects.get_or_create(username='admin')
     if created:
-        user.set_password('TuClaveSegura123')  # <--- CAMBIA ESTA CONTRASEÑA
+        user.set_password('1234q1234')  # <--- CAMBIA ESTA CONTRASEÑA
         user.is_superuser = True
         user.is_staff = True
         user.save()
