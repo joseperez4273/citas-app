@@ -95,13 +95,18 @@ USE_I18N = True
 USE_TZ = True
 
 
-# Static files (CSS, JavaScript, Images)
 STATIC_URL = 'static/'
+
+# Le decimos a Django que busque los archivos estáticos en la carpeta "agenda/static"
 STATICFILES_DIRS = [
     os.path.join(BASE_DIR, "agenda", "static"),
 ]
-# Carpeta donde se guardarán los archivos estáticos al desplegar en producción (collectstatic)
+
+# Aquí es donde Render guardará los archivos en producción
 STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
+
+# Para que WhiteNoise comprima y sirva los archivos
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
 
 # Email
