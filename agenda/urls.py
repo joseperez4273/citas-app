@@ -5,7 +5,7 @@ from . import views_api
 app_name = "agenda"
 
 urlpatterns = [
-    # El inicio carga directamente el calendario
+    # La raíz carga directamente el calendario
     path("", views.calendario, name="inicio"),
     
     path("calendario/", views.calendario, name="calendario"),
