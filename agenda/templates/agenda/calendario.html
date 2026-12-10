@@ -47,8 +47,8 @@
               <div class="celda-tiempo" data-hora="{{ hora|date:'H:i' }}" data-empleado="{{ columna.empleado.pk }}"></div>
             {% endfor %}
 
-            <!-- Pintar citas del empleado -->
-            {% for c in citas %}
+            <!-- Pintar citas del empleado (CORREGIDO: usando columna.citas) -->
+            {% for c in columna.citas %}
               <div class="bloque-cita" 
                    style="background-color: {{ c.servicio.color }}; 
                           top: calc({{ c.inicio|date:'H' }} * 60px + ({{ c.inicio|date:'i' }} / 60) * 60px + 50px); 
