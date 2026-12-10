@@ -229,6 +229,16 @@
   </div>
 
   <script>
+    // Registrar Service Worker para PWA
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then(reg => console.log('SW registrado correctamente'))
+          .catch(err => console.log('Error al registrar SW: ', err));
+      });
+    }
+
+    // Lógica del tema oscuro
     (function () {
       var boton = document.getElementById("boton-tema");
       if (!boton) return;
