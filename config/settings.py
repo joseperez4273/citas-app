@@ -115,7 +115,7 @@ MAILERS = {
 
 # Acceso de usuarios
 LOGIN_URL = "login"
-LOGIN_REDIRECT_URL = "agenda:inicio"
+LOGIN_REDIRECT_URL = "agenda:calendario"
 LOGOUT_REDIRECT_URL = "login"
 
 # --- CONFIGURACIÓN DE SEGURIDAD PARA PRODUCCIÓN (Play Store) ---
